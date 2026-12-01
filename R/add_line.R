@@ -40,42 +40,42 @@
 #old pre 2026 version
 #add_line <- function(intercept, slope, vline = NULL, hline = NULL, units = "native", color = "red") {
 
-  # If a slope and/or intercept are missing, prompt the user to click twice on
-  # the plot pane.
-  if (missing(intercept) | missing(slope)) {
-    # If the user specifies a vline or hline, do the following:
-    if (!is.null(vline) | !is.null(hline)) {
-      ladd(panel.abline(v = vline, h = hline, col = color, lwd = 2),
-           data = list(vline = vline, hline = hline, color = color))
-    } else {
-      # Focus on the plot inorder to prompt the user for coordinates
-      trellis.focus("panel", 1, 1)
-      cat("Select 2 data points to draw a line through: \n\n")
-      ind1_raw <- grid.locator(unit = "native")
-      ind2_raw <- grid.locator(unit = "native")
-      ind1 <- as.numeric(ind1_raw)
-      ind2 <- as.numeric(ind2_raw)
-      cat("indi1 is:", ind1, "indi2 is", ind2)
+#  # If a slope and/or intercept are missing, prompt the user to click twice on
+#  # the plot pane.
+#  if (missing(intercept) | missing(slope)) {
+#    # If the user specifies a vline or hline, do the following:
+#    if (!is.null(vline) | !is.null(hline)) {
+#      ladd(panel.abline(v = vline, h = hline, col = color, lwd = 2),
+#           data = list(vline = vline, hline = hline, color = color))
+#    } else {
+#      # Focus on the plot inorder to prompt the user for coordinates
+#      trellis.focus("panel", 1, 1)
+#      cat("Select 2 data points to draw a line through: \n\n")
+#      ind1_raw <- grid.locator(unit = "native")
+#      ind2_raw <- grid.locator(unit = "native")
+#      ind1 <- as.numeric(ind1_raw)
+#      ind2 <- as.numeric(ind2_raw)
+#      cat("indi1 is:", ind1, "indi2 is", ind2)
 
-      # Create a slope and intercept term based on the coordinates.
-      m1 <- (ind2[2] - ind1[2])/(ind2[1] - ind1[1])
-      b1 <- ind1[2] - m1 * ind1[1]
+#      # Create a slope and intercept term based on the coordinates.
+#      m1 <- (ind2[2] - ind1[2])/(ind2[1] - ind1[1])
+ #     b1 <- ind1[2] - m1 * ind1[1]
 
-      # Print the equation of the line for the user
-      cat("Equation of the line: \n")
-      if (b1 >= 0) cat("y = ", m1, "* x +", b1)
-      if (b1 < 0) cat("y = ", m1, "* x -", abs(b1))
+#      # Print the equation of the line for the user
+#      cat("Equation of the line: \n")
+#      if (b1 >= 0) cat("y = ", m1, "* x +", b1)
+#      if (b1 < 0) cat("y = ", m1, "* x -", abs(b1))
 
-      # Included the line in the plot
-      trellis.unfocus()
-      ladd(panel.abline(a=b1, b=m1, col = color), data = list(b1 = b1, m1 = m1, color = color))
-    }
-  } else {
-    # If both a slope AND intercept are provided, draw the requested line.
-    ladd(panel.abline(a=intercept, b=slope, col = color),
-         data = list(intercept = intercept, slope = slope, color = color))
-  }
-}
+#      # Included the line in the plot
+#      trellis.unfocus()
+#      ladd(panel.abline(a=b1, b=m1, col = color), data = list(b1 = b1, m1 = m1, color = color))
+#    }
+#  } else {
+#    # If both a slope AND intercept are provided, draw the requested line.
+#    ladd(panel.abline(a=intercept, b=slope, col = color),
+#         data = list(intercept = intercept, slope = slope, color = color))
+#  }
+#}
 
 
 add_line <- function(intercept, slope,
