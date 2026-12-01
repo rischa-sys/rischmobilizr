@@ -628,12 +628,25 @@ setMethod(
 #' @importFrom mosaic do
 #' @export
 
-do <- function(N) {
-  # If number of requested loops exceed 2000, break and return a message.
-  if (N > 2000) stop("Number of iterations must not exceed 2000. Choose a smaller number of iterations and try again.")
+#old do function pre 2026
+#do <- function(N) {
+#  # If number of requested loops exceed 2000, break and return a message.
+#  if (N > 2000) stop("Number of iterations must not exceed 2000. Choose a smaller number of iterations and try again.")
 
-  # If number of requested loops is 2000 or fewer, perform the loops.
-  df <- do(N, mode = 'data.frame')
-  return(df)
+#  # If number of requested loops is 2000 or fewer, perform the loops.
+#  df <- do(N, mode = 'data.frame')
+#  return(df)
+#}
+
+
+do <- function(N) {
+
+  # Limit the number of iterations
+  if (N > 2000) {
+    stop("Number of iterations must not exceed 2000. Choose a smaller number of iterations and try again.")
+  }
+
+  # Explicitly call mosaic's do() function
+  mosaic::do(N, mode = "data.frame")
 }
 
