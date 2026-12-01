@@ -641,12 +641,14 @@ setMethod(
 
 do <- function(N) {
 
-  # Limit the number of iterations
-  if (N > 2000) {
-    stop("Number of iterations must not exceed 2000. Choose a smaller number of iterations and try again.")
+  # Check that N is a single number between 1 and 2000
+  if (length(N) != 1 || !is.numeric(N) || is.na(N) ||
+      N < 1 || N > 2000) {
+    stop("N must be a single number between 1 and 2000.")
   }
 
-  # Explicitly call mosaic's do() function
+  # Use the do() function from the mosaic package
   mosaic::do(N, mode = "data.frame")
+
 }
 
